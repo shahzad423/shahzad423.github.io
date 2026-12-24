@@ -2,94 +2,298 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Professional portfolio of Shahzad Nadeem — Data Management, Excel Reporting, Quality Documentation and Automation.">
-<title>Shahzad Nadeem | Professional Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Professional portfolio of Shahzad Nadeem: data management, Excel reporting, quality documentation and automation.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Shahzad Nadeem portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Shahzad Nadeem covering data management, Excel reporting, quality documentation and automation. Visitors can read the profile, skills, experience and education, and filter projects by area. Clean spreadsheet-inspired design, also an online CV or resume site.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--navy:#14243a;--blue:#2563eb;--cyan:#0f9f9a;--ink:#1f2937;--muted:#64748b;--bg:#f5f7fb;--white:#fff;--line:#e5eaf1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{background:rgba(20,36,58,.97);color:white;position:sticky;top:0;z-index:5;box-shadow:0 4px 20px #0f172a20}
-nav{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:18px}.brand{font-weight:800;letter-spacing:.4px}.brand span{color:#69d4ce}
-nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.92rem}nav a:hover{color:#69d4ce}
-.hero{background:linear-gradient(120deg,#14243a,#203f65 68%,#176d76);color:white;padding:88px 0 82px}
-.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;gap:45px;align-items:center}
-.eyebrow{color:#8fe4dd;text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:800}
-h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.08;margin:12px 0 18px;letter-spacing:-1.8px}
-.hero p{font-size:1.12rem;color:#d8e4f1;max-width:660px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-block;padding:12px 19px;border-radius:9px;font-weight:700;background:#fff;color:var(--navy)}.btn.outline{border:1px solid #ffffff80;background:transparent;color:#fff}
-.profile-card{background:#ffffff12;border:1px solid #ffffff35;border-radius:20px;padding:26px;text-align:center;backdrop-filter:blur(8px)}
-.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 15px;background:linear-gradient(135deg,#8fe4dd,#fff);display:grid;place-items:center;color:#14243a;font-size:2rem;font-weight:900}
-.profile-card strong{display:block;font-size:1.12rem}.profile-card small{color:#d8e4f1}
-section{padding:68px 0}.section-head{margin-bottom:28px}.kicker{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
-h2{font-size:2rem;color:var(--navy);margin:4px 0 8px;line-height:1.2}.lead{color:var(--muted);max-width:760px;margin:0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:23px;box-shadow:0 7px 24px #1e293b08}
-.card h3{color:var(--navy);margin:8px 0}.icon{font-size:1.6rem}.card p{color:var(--muted);margin:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:25px}
-ul.clean{padding-left:20px;margin-bottom:0}ul.clean li{margin:7px 0}
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.tag{background:#eaf2ff;color:#214d91;border-radius:30px;padding:7px 12px;font-size:.88rem;font-weight:650}
-.project{border-top:3px solid var(--cyan)}.project small{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:1px}
-.timeline{border-left:2px solid #cbd5e1;padding-left:22px}.item{position:relative;margin:0 0 22px}.item:before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--cyan);border:3px solid white;box-shadow:0 0 0 1px #cbd5e1}.item h3{margin:0;color:var(--navy)}.item p{margin:5px 0;color:var(--muted)}
-.contact{background:var(--navy);color:white}.contact h2{color:white}.contact .lead{color:#d1dbe7}.contact-box{margin-top:25px;padding:22px;border:1px solid #ffffff35;border-radius:14px;background:#ffffff0b}.contact-box p{margin:7px 0;color:#e2e8f0}
-footer{background:#0c1727;color:#aab8ca;padding:22px 0;font-size:.9rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:760px){nav{padding:12px 0;align-items:flex-start;flex-direction:column}nav ul{gap:13px;flex-wrap:wrap;font-size:.85rem}.hero{padding:58px 0}.hero-grid,.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.profile-card{max-width:360px}.hero-grid{gap:28px}section{padding:52px 0}}
-@media print{header{position:static}.hero{print-color-adjust:exact;-webkit-print-color-adjust:exact}.btn{border:1px solid #999}}
+/* Layout: inspection-record hero on a sheet grid, then ruled sections with a left heading column */
+:root{--bg:#f7f9f8;--surface:#fff;--ink:#10262b;--muted:#53686d;--line:#d6e0df;--accent:#0b7a6f;--on-accent:#fff;--tint:#e3f1ee;--deep:#0e2e33;--deep-ink:#eaf5f3;--deep-muted:#a9c6c3;--mark:#f2b441;
+--head:"Archivo","Segoe UI",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1d;--surface:#112629;--ink:#e6f1ef;--muted:#9db5b5;--line:#244044;--accent:#4cc7b5;--on-accent:#06201d;--tint:#163634;--deep:#06282c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1a1d;--surface:#112629;--ink:#e6f1ef;--muted:#9db5b5;--line:#244044;--accent:#4cc7b5;--on-accent:#06201d;--tint:#163634;--deep:#06282c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1140px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.brand{font:800 1.05rem var(--head);display:flex;align-items:center;gap:10px}
+.brand i{font:500 .8rem var(--mono);font-style:normal;background:var(--accent);color:var(--on-accent);width:34px;height:34px;display:grid;place-items:center;border-radius:6px}
+#menu{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.93rem;font-weight:500}
+#menu a{color:var(--muted)}#menu a:hover{color:var(--accent)}
+#toggle{display:none;font:500 .9rem var(--body);background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 14px;cursor:pointer}
+.hero{border-bottom:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:120px 36px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding-block:80px}
+.hero .intro{background:var(--bg);box-shadow:0 0 30px 30px var(--bg);min-width:0}
+h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.role{font:600 1.2rem var(--head);color:var(--accent);margin:18px 0 12px}
+.intro p.sum{color:var(--muted);max-width:56ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{font-weight:600;padding:12px 22px;border-radius:7px;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn:hover{box-shadow:0 0 0 3px var(--tint)}
+.record{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 24px 48px -24px #0e2e3359;overflow:hidden;min-width:0}
+.record .top{display:flex;justify-content:space-between;gap:10px;background:var(--deep);color:var(--deep-ink);padding:13px 18px;font:500 .85rem var(--mono)}
+.record dl{margin:0}
+.record dl div{display:grid;grid-template-columns:110px 1fr;border-bottom:1px solid var(--line)}
+.record dt{font:400 .8rem var(--mono);color:var(--muted);padding:13px 18px;border-right:1px solid var(--line)}
+.record dd{margin:0;padding:11px 18px;font-weight:500}
+.status{display:inline-block;background:var(--mark);color:#2b1d00;border-radius:4px;padding:1px 10px;font-size:.88rem;font-weight:600}
+section.block{padding-block:80px;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;align-items:start}
+h2{font-size:2.1rem;font-weight:800;letter-spacing:-.02em}
+.note{color:var(--muted);margin-top:12px;font-size:.95rem}
+.about p{font-size:1.1rem;max-width:64ch;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:24px 0 0}
+.chips li{background:var(--tint);border-radius:5px;padding:6px 12px;font-size:.88rem;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cell{background:var(--surface);padding:26px}
+.cell h3{font-size:1.1rem;margin-bottom:8px}
+.cell p{color:var(--muted);font-size:.95rem}
+.jobs{border-top:2px solid var(--ink)}
+.job{padding:26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:230px 1fr;gap:20px}
+.job h3{font-size:1.2rem}.job p{color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:500 .9rem var(--body);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;transition:border-color .2s,transform .2s}
+.project:hover{border-color:var(--accent);transform:translateY(-3px)}
+.project small{font:500 .78rem var(--mono);color:var(--accent)}
+.project h3{font-size:1.15rem;margin:10px 0 8px}.project p{color:var(--muted);font-size:.95rem}
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.edu h3{font-size:1.25rem;margin-bottom:8px}
+.edu ul{margin:0;padding-left:18px;color:var(--muted)}
+.contact{background:var(--deep);color:var(--deep-ink)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-block:80px}
+.contact .note{color:var(--deep-muted);font-size:1.02rem;max-width:48ch}
+.details{margin:0}
+.details div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #ffffff2b}
+.details dt{font:400 .82rem var(--mono);color:var(--deep-muted)}
+.details dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.details button{font:500 .8rem var(--body);margin-left:10px;background:none;color:inherit;border:1px solid #ffffff55;border-radius:5px;padding:3px 10px;cursor:pointer}
+footer{background:var(--deep);color:var(--deep-muted);border-top:1px solid #ffffff22;font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:22px}
+@media (max-width:860px){
+#toggle{display:block}
+#menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 20px}
+#menu.open{display:flex}#menu a{display:block;padding:10px 0}
+.hero .wrap,.cols,.contact .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+.hero .wrap,section.block,.contact .wrap{padding-block:56px}}
+@media (max-width:600px){.grid,.projects,.edu,.job{grid-template-columns:minmax(0,1fr)}.job{gap:6px}.record dl div{grid-template-columns:92px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.project{transition:none}}
+.help-form{display:grid;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;min-width:0}
+.help-form .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.help-form label{display:grid;gap:6px;font-weight:600;font-size:.93rem;min-width:0}
+.help-form input,.help-form textarea{font:400 1rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:11px 13px;width:100%;min-width:0}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;display:grid;gap:12px;justify-items:center}
+.drop.over{border-color:var(--accent);background:var(--tint)}
+.drop button,#send{font:600 .95rem var(--body);cursor:pointer;border-radius:7px;border:1.5px solid var(--accent);padding:10px 18px}
+.drop button{background:none;color:var(--ink)}
+#send{background:var(--accent);color:var(--on-accent);justify-self:start}
+#list{list-style:none;margin:0;padding:0;font:400 .85rem var(--mono);text-align:left;max-height:160px;overflow:auto;width:100%;overflow-wrap:anywhere}
+#msg{font-weight:600}
+@media print{header{position:static}#toggle,.filters{display:none}}
 </style>
+
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="brand" href="#home">SHAHZAD<span>.</span></a>
-<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul>
-</nav></div></header>
+<header><nav class="wrap" aria-label="Main">
+<a class="brand" href="#home"><i>SN</i>Shahzad Nadeem</a>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+<ul id="menu"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#education">Education</a></li><li><a href="#help">Get help</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></header>
+
 <main>
-<section class="hero" id="home"><div class="wrap hero-grid">
-<div><div class="eyebrow">Professional Portfolio</div><h1>Shahzad<br>Nadeem</h1>
-<p>Data Management &amp; Reporting | Microsoft Excel | Quality Documentation | Process Automation</p>
-<p>I work with operational data, production records and quality documentation, with a practical focus on accuracy, clear reporting and efficient workflows.</p>
-<div class="actions"><a class="btn" href="#projects">View My Work</a><a class="btn outline" href="#contact">Contact Me</a></div></div>
-<div class="profile-card"><div class="avatar">SN</div><strong>Data &amp; Operations Support</strong><small>Kasur, Punjab, Pakistan</small><p style="font-size:.9rem;margin:14px 0 0">Organised • Detail-focused • Process-minded</p></div>
-</div></section>
-
-<section id="about"><div class="wrap"><div class="section-head"><div class="kicker">Introduction</div><h2>About Me</h2><p class="lead">A practical, detail-oriented professional interested in data management, reporting, quality systems and digital workflows.</p></div>
-<div class="two"><div class="panel"><h3>Professional Summary</h3><p>I have experience in Lab Assistant and QS Data Management work, supporting the handling of operational information and quality-related records. I am developing my capabilities in advanced Excel, VBA-based automation and SAP S/4HANA concepts, particularly Production Planning (PP) and Quality Management (QM).</p><p>My goal is to help teams maintain reliable records, reduce repetitive manual work and turn raw information into useful reports.</p></div>
-<div class="panel"><h3>Career Interests</h3><ul class="clean"><li>Remote and onsite data-entry roles</li><li>Data cleaning and spreadsheet management</li><li>Excel reporting and dashboard support</li><li>Quality documentation and production reporting</li><li>Administrative and operations support</li><li>Entry-level ERP / SAP support opportunities</li></ul></div></div>
-</div></section>
-
-<section id="skills" style="background:#edf2f8"><div class="wrap"><div class="section-head"><div class="kicker">Capabilities</div><h2>Skills &amp; Tools</h2><p class="lead">Areas I have worked with or am actively developing. Specific proficiency can be discussed against the requirements of a role.</p></div>
-<div class="cards">
-<div class="card"><div class="icon">📊</div><h3>Data &amp; Spreadsheets</h3><p>Data entry, organising records, Excel formulas, sorting, filtering, validation and structured worksheets.</p></div>
-<div class="card"><div class="icon">🧹</div><h3>Data Quality</h3><p>Cleaning and standardising records, checking completeness, identifying inconsistencies and supporting accuracy.</p></div>
-<div class="card"><div class="icon">📈</div><h3>Reporting</h3><p>Production summaries, monthly reporting, quality records, dashboard concepts and clear presentation of information.</p></div>
-<div class="card"><div class="icon">⚙️</div><h3>Automation</h3><p>Excel VBA learning and workflow automation for repetitive spreadsheet and reporting tasks.</p></div>
-<div class="card"><div class="icon">🏭</div><h3>Quality &amp; Production</h3><p>Lab support, inspection documentation, production data and non-conformance reporting concepts.</p></div>
-<div class="card"><div class="icon">💻</div><h3>ERP Learning</h3><p>SAP S/4HANA learning, with focus on Production Planning (PP) and Quality Management (QM).</p></div>
+<div class="hero" id="home"><div class="wrap">
+<div class="intro">
+<h1>Shahzad<br>Nadeem</h1>
+<p class="role">Data management, Excel reporting and quality documentation</p>
+<p class="sum">I work with operational data, production records and quality documentation, with a focus on accuracy, clear reporting and efficient workflows.</p>
+<div class="actions"><a class="btn primary" href="#projects">View my work</a><a class="btn" href="#help">Send me your problem</a></div>
 </div>
-<div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Excel VBA</span><span class="tag">Data Entry</span><span class="tag">Data Cleaning</span><span class="tag">Reporting</span><span class="tag">Quality Documentation</span><span class="tag">SAP S/4HANA (Learning)</span></div>
-</div></section>
+<aside class="record" aria-label="Profile at a glance">
+<div class="top"><span>Profile record</span><span>SN</span></div>
+<dl>
+<div><dt>Role</dt><dd>Data and operations support</dd></div>
+<div><dt>Tools</dt><dd>Microsoft Excel, VBA</dd></div>
+<div><dt>Learning</dt><dd>SAP S/4HANA (PP, QM)</dd></div>
+<div><dt>Location</dt><dd>Kasur, Punjab, Pakistan</dd></div>
+<div><dt>Status</dt><dd><span class="status">Open to opportunities</span></dd></div>
+</dl>
+</aside>
+</div></div>
 
-<section id="experience"><div class="wrap"><div class="section-head"><div class="kicker">Professional Background</div><h2>Experience</h2><p class="lead">Role summaries based on the information currently available. Add employer names and dates before using this as a formal job application.</p></div>
-<div class="panel timeline">
-<div class="item"><h3>Lab Assistant</h3><p>Supported laboratory and quality-related activities, including attention to records, test information and documentation.</p></div>
-<div class="item"><h3>QS Data Management</h3><p>Worked with quality-system and operational data, supporting organised records, data handling and reporting requirements.</p></div>
+<section class="block" id="about"><div class="wrap cols">
+<h2>About me</h2>
+<div class="about">
+<p>I have experience in Lab Assistant and QS Data Management work, handling operational information and quality-related records. I am developing my skills in advanced Excel, VBA-based automation and SAP S/4HANA, particularly Production Planning (PP) and Quality Management (QM).</p>
+<p>My goal is to help teams keep reliable records, reduce repetitive manual work and turn raw information into useful reports.</p>
+<ul class="chips"><li>Remote and onsite data entry</li><li>Spreadsheet management</li><li>Excel reporting and dashboards</li><li>Quality documentation</li><li>Administration and operations support</li><li>Entry-level ERP / SAP support</li></ul>
 </div></div></section>
 
-<section id="projects" style="background:#edf2f8"><div class="wrap"><div class="section-head"><div class="kicker">Selected Work</div><h2>Projects &amp; Practical Work</h2><p class="lead">Examples of work areas and project types that demonstrate my interests and applied skills. These are descriptions, not claims of published client deliverables.</p></div>
-<div class="cards">
-<div class="card project"><small>Excel Reporting</small><h3>Monthly Production Reporting</h3><p>Workbook workflow concept for organising production records by product and month, with grade-wise summaries and dashboard views.</p></div>
-<div class="card project"><small>Quality Documentation</small><h3>NCR Report Preparation</h3><p>Reporting workflow concept for combining inspection findings, recording valid non-conformances and grouping related observations.</p></div>
-<div class="card project"><small>Automation</small><h3>Excel VBA Workflow Automation</h3><p>Exploration of VBA macros to reduce repetitive workbook tasks, standardise outputs and improve reporting efficiency.</p></div>
-<div class="card project"><small>Dashboard</small><h3>Operational Data Dashboard</h3><p>Dashboard concepts for summarising key production and quality measures in a readable format.</p></div>
-<div class="card project"><small>ERP Learning</small><h3>SAP PP &amp; QM Learning</h3><p>Learning exercises around production planning, inspection lots, batches and quality-management processes.</p></div>
-<div class="card project"><small>Data Management</small><h3>Data Cleaning &amp; Standardisation</h3><p>Structured approach to checking missing values, consistent naming, duplicate records and data accuracy.</p></div>
+<section class="block" id="skills"><div class="wrap cols">
+<div><h2>Skills and tools</h2><p class="note">Areas I have worked with or am actively developing.</p></div>
+<div class="grid">
+<div class="cell"><h3>Data and spreadsheets</h3><p>Data entry, record organisation, Excel formulas, sorting, filtering, validation and structured worksheets.</p></div>
+<div class="cell"><h3>Data quality</h3><p>Cleaning and standardising records, checking completeness and finding inconsistencies.</p></div>
+<div class="cell"><h3>Reporting</h3><p>Production summaries, monthly reporting, quality records and dashboard concepts.</p></div>
+<div class="cell"><h3>Automation</h3><p>Learning Excel VBA to automate repetitive spreadsheet and reporting tasks.</p></div>
+<div class="cell"><h3>Quality and production</h3><p>Lab support, inspection documentation, production data and non-conformance reporting concepts.</p></div>
+<div class="cell"><h3>ERP learning</h3><p>SAP S/4HANA, focused on Production Planning and Quality Management.</p></div>
 </div></div></section>
 
-<section id="education"><div class="wrap"><div class="section-head"><div class="kicker">Academic Background</div><h2>Education &amp; Development</h2></div>
-<div class="two"><div class="panel"><h3>MBA (Weekend)</h3><p>Superior University, Pakistan</p><p style="color:var(--muted)">Currently pursuing / academic background as shared.</p></div><div class="panel"><h3>Continuous Learning</h3><ul class="clean"><li>Advanced Microsoft Excel and VBA</li><li>SAP S/4HANA — PP and QM fundamentals</li><li>Data management and reporting practices</li><li>Business and management studies</li></ul></div></div>
-</div></section>
+<section class="block" id="experience"><div class="wrap cols">
+<h2>Experience</h2>
+<div class="jobs">
+<div class="job"><h3>Lab Assistant</h3><p>Supported laboratory and quality-related activities, with attention to records, test information and documentation.</p></div>
+<div class="job"><h3>QS Data Management</h3><p>Worked with quality-system and operational data, supporting organised records, data handling and reporting requirements.</p></div>
+</div></div></section>
 
-<section class="contact" id="contact"><div class="wrap"><div class="kicker">Let's Connect</div><h2>Open to Opportunities</h2><p class="lead">Interested in data entry, data management, Excel reporting, quality documentation, administrative support and suitable remote opportunities.</p>
-<div class="contact-box"><p><strong>Location:</strong> Kasur, Punjab, Pakistan</p><p><strong>Email:</strong> Add your professional email address</p><p><strong>Phone / WhatsApp:</strong> Add your contact number</p><p><strong>LinkedIn:</strong> Add your LinkedIn profile URL</p><p style="font-size:.88rem;color:#aebdce">Replace the contact placeholders with your verified details before publishing or sharing this portfolio.</p></div>
+<section class="block" id="projects"><div class="wrap cols">
+<div><h2>Projects and practice work</h2><p class="note">Work areas and concepts that show my applied skills. These are not published client deliverables.</p></div>
+<div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button data-f="all" aria-pressed="true">All</button><button data-f="excel" aria-pressed="false">Excel and automation</button><button data-f="quality" aria-pressed="false">Quality</button><button data-f="data" aria-pressed="false">Data</button><button data-f="erp" aria-pressed="false">ERP</button>
+</div>
+<div class="projects">
+<article class="project" data-c="excel"><small>Excel reporting</small><h3>Monthly production reporting</h3><p>Workbook concept for organising production records by product and month, with grade-wise summaries and dashboard views.</p></article>
+<article class="project" data-c="quality"><small>Quality documentation</small><h3>NCR report preparation</h3><p>Reporting concept for combining inspection findings, recording valid non-conformances and grouping related observations.</p></article>
+<article class="project" data-c="excel"><small>Automation</small><h3>Excel VBA workflow automation</h3><p>Exploring VBA macros that reduce repetitive workbook tasks and standardise outputs.</p></article>
+<article class="project" data-c="data quality"><small>Dashboard</small><h3>Operational data dashboard</h3><p>Dashboard concepts that summarise key production and quality measures in a readable format.</p></article>
+<article class="project" data-c="erp"><small>ERP learning</small><h3>SAP PP and QM learning</h3><p>Exercises on production planning, inspection lots, batches and quality-management processes.</p></article>
+<article class="project" data-c="data"><small>Data management</small><h3>Data cleaning and standardisation</h3><p>A structured way to check missing values, consistent naming, duplicate records and accuracy.</p></article>
+</div></div></div></section>
+
+<section class="block" id="education"><div class="wrap cols">
+<h2>Education</h2>
+<div class="edu">
+<div><h3>MBA (Weekend)</h3><p>Superior University, Pakistan<br>Currently pursuing</p></div>
+<div><h3>Continuous learning</h3><ul><li>Advanced Microsoft Excel and VBA</li><li>SAP S/4HANA PP and QM fundamentals</li><li>Data management and reporting</li><li>Business and management studies</li></ul></div>
+</div></div></section>
+
+<section class="block" id="help"><div class="wrap cols">
+<div><h2>Send me your problem</h2><p class="note">Attach your file or folder and explain what you need. Excel, data cleaning, reports and similar work.</p><p class="note">Please do not send passwords or confidential data.</p></div>
+<form class="help-form" id="helpForm" method="POST" enctype="multipart/form-data">
+<div class="row"><label for="name">Your name<input id="name" name="name" required autocomplete="name"></label>
+<label for="email">Your email<input id="email" name="email" type="email" required autocomplete="email"></label></div>
+<label for="problem">Explain your problem<textarea id="problem" name="problem" rows="4" required></textarea></label>
+<label for="need">What result do you need?<textarea id="need" name="need" rows="3" required></textarea></label>
+<div class="drop" id="drop">
+<span>Drop files here, or choose them (attach up to 10 MB, use a link below for larger files)</span>
+<div class="actions" style="margin:0;justify-content:center"><button type="button" id="pickFiles">Choose files</button><button type="button" id="pickFolder">Choose folder</button></div>
+<ul id="list" aria-live="polite"></ul>
+</div>
+<label for="link">Large files: paste a share link (Google Drive, Dropbox or OneDrive)<input id="link" name="file_link" type="url" placeholder="https://"></label>
+<input type="file" id="files" multiple hidden><input type="file" id="folder" webkitdirectory multiple hidden>
+<input type="file" id="payload" name="attachment" hidden>
+<input type="hidden" name="_subject" value="New request from your website">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+<button id="send" type="submit">Send request</button>
+<p id="msg" role="status"></p>
+</form></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<div><h2>Open to opportunities</h2><p class="note">I am interested in data entry, data management, Excel reporting, quality documentation, administrative support and suitable remote work.</p></div>
+<dl class="details">
+<div><dt>Location</dt><dd>Kasur, Punjab, Pakistan</dd></div>
+<div><dt>Email</dt><dd data-contact="email">Available on request</dd></div>
+<div><dt>Phone / WhatsApp</dt><dd data-contact="phone">Available on request</dd></div>
+<div><dt>LinkedIn</dt><dd data-contact="linkedin">Available on request</dd></div>
+</dl>
 </div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year">2026</span> Shahzad Nadeem. All rights reserved.</span><span>Professional Portfolio</span></div></footer>
-</body></html>
+<footer><div class="wrap"><span>© <span id="year">2026</span> Shahzad Nadeem</span><a href="#home">Back to top</a></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* Requests are emailed to this address by formsubmit.co */
+const FORM_EMAIL = "";
+const MAX = 10 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+let picked = [];
+const say = t => $("msg").textContent = t;
+function add(items) {
+  picked.push(...items);
+  const total = picked.reduce((n, f) => n + f.file.size, 0);
+  $("list").replaceChildren(...picked.map(f => Object.assign(document.createElement("li"), {textContent: f.path})));
+  if (picked.length) {
+    const clear = Object.assign(document.createElement("button"), {type: "button", textContent: "Remove all"});
+    clear.onclick = () => { picked = []; add([]); };
+    $("list").append(clear);
+  }
+  say(total > MAX ? "These files are over 10 MB. Press Remove all, upload them to Google Drive and paste the share link below." : "");
+}
+const fromInput = input => { add([...input.files].map(file => ({file, path: file.webkitRelativePath || file.name}))); input.value = ""; };
+$("pickFiles").onclick = () => $("files").click();
+$("pickFolder").onclick = () => $("folder").click();
+$("files").onchange = e => fromInput(e.target);
+$("folder").onchange = e => fromInput(e.target);
+const drop = $("drop");
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => {
+  e.preventDefault(); drop.classList.remove("over");
+  if ([...e.dataTransfer.items].some(i => i.webkitGetAsEntry?.()?.isDirectory)) return say("To send a folder, use the Choose folder button.");
+  add([...e.dataTransfer.files].map(file => ({file, path: file.name})));
+};
+$("helpForm").onsubmit = async e => {
+  e.preventDefault();
+  if (window.claude) return say("This is a preview. Sending works on the hosted website.");
+  if (!FORM_EMAIL) return say("The request form is not switched on yet.");
+  $("send").disabled = true; say("Preparing your request...");
+  try {
+    const box = new DataTransfer();
+    if (picked.length === 1) box.items.add(picked[0].file);
+    else if (picked.length > 1) {
+      const zip = new JSZip(), used = new Set();
+      picked.forEach(({file, path}) => {
+        let p = path; for (let n = 2; used.has(p); n++) p = n + "-" + path;
+        used.add(p); zip.file(p, file);
+      });
+      box.items.add(new File([await zip.generateAsync({type: "blob", compression: "DEFLATE"})], "request-files.zip", {type: "application/zip"}));
+    }
+    if (box.files[0]?.size > MAX) { $("send").disabled = false; return say("These files are over 10 MB. Press Remove all, upload them to Google Drive and paste the share link below."); }
+    $("payload").files = box.files;
+    $("payload").disabled = !box.files.length;
+    $("helpForm").action = "https://formsubmit.co/" + FORM_EMAIL;
+    say("Sending...");
+    HTMLFormElement.prototype.submit.call($("helpForm"));
+  } catch { $("send").disabled = false; say("Could not prepare the files. Check your connection and try again."); }
+};
+addEventListener("pageshow", () => { $("send").disabled = false; $("payload").disabled = false; });
+/* Add your contact details between the quotes */
+const CONTACT = { email: "", phone: "", linkedin: "" };
+
+document.querySelectorAll("[data-contact]").forEach(el => {
+  const v = CONTACT[el.dataset.contact];
+  if (!v) return;
+  const t = document.createElement("span"), b = document.createElement("button");
+  t.textContent = v; b.textContent = "Copy"; b.type = "button";
+  b.onclick = () => {
+    const fail = () => getSelection().selectAllChildren(t);
+    navigator.clipboard ? navigator.clipboard.writeText(v).then(() => b.textContent = "Copied", fail) : fail();
+  };
+  el.replaceChildren(t, b);
+});
+const toggle = document.getElementById("toggle"), menu = document.getElementById("menu");
+const setMenu = open => { menu.classList.toggle("open", open); toggle.setAttribute("aria-expanded", open); };
+toggle.onclick = () => setMenu(!menu.classList.contains("open"));
+menu.onclick = () => setMenu(false);
+const buttons = document.querySelectorAll(".filters button");
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute("aria-pressed", x === b));
+  document.querySelectorAll(".project").forEach(p => p.hidden = b.dataset.f !== "all" && !p.dataset.c.split(" ").includes(b.dataset.f));
+});
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
